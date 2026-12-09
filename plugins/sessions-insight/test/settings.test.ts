@@ -107,7 +107,7 @@ describe("settings Config and protocol", () => {
   })
   it("keeps all locale keys including setting labels bilingual", () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort())
-    for (const key of SETTINGS_KEYS) expect(en[`settings.${key}`]).toBeTruthy()
+    for (const key of SETTINGS_KEYS) expect(en[`settings.${key}.label`]).toBeTruthy()
   })
 })
 

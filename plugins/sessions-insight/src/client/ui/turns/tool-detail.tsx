@@ -154,23 +154,30 @@ function ToolEntry({ call }: { call: ToolCall }): ReactElement {
   const failed = call.status === "error"
   // A call that never closed is still running (or the session died mid-call);
   // either way it is in flight, not "no result".
-  const running = call.endedAt === undefined && call.status !== "error"
+  const running = call.endedAt === undefined && call.status !== "error" && call.outcomeDetail === undefined
   const status: ToolStatus = running ? "running" : call.status
   const statusLabel =
-    status === "running"
-      ? t("tools.status.running")
-      : status === "ok"
-        ? t("tools.status.ok")
-        : status === "error"
-          ? t("tools.status.error")
-          : t("tools.status.unknown")
+    call.outcomeDetail !== undefined
+      ? t(`tools.outcome.${call.outcomeDetail}`)
+      : status === "running"
+        ? t("tools.status.running")
+        : status === "ok"
+          ? t("tools.status.ok")
+          : status === "error"
+            ? t("tools.status.error")
+            : t("tools.status.unknown")
   return (
     <li className={failed ? "rounded-lg border border-err/40 bg-err/5" : "rounded-lg border border-line-soft bg-bg"}>
       <details className="ci-fold" open={failed}>
         <summary className="flex min-w-0 items-center gap-2 px-2.5 py-2 text-[12px]">
           <Glyph name="chevron" size={11} className="ci-chevron shrink-0 text-fg-3" />
           <span className="shrink-0 font-mono font-semibold">{call.name}</span>
-          <span className={`${STATUS_SKIN[status]} shrink-0`}>{statusLabel}</span>
+          {call.inner === true ? (
+            <span className="shrink-0 rounded-[4px] bg-bg-2 px-1 text-[10px] text-fg-dim">{t("tools.innerBadge")}</span>
+          ) : null}
+          <span className={`${STATUS_SKIN[status]} shrink-0`} title={call.errorCode}>
+            {statusLabel}
+          </span>
           {fact === undefined ? null : (
             <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-fg-dim" title={fact.body}>
               {fact.body.split("\n")[0]}

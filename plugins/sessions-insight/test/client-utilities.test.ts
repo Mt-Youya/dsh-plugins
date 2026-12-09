@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { createApi } from "../src/client/api.ts"
-import { SETTINGS_EN, SETTINGS_ZH } from "../src/client/locale/dictionaries/settings.ts"
 import { en, fillParams, setRuntimeTranslate, zh } from "../src/client/locale/index.ts"
 import { SettingsStore } from "../src/client/state/settings.ts"
 import { UtilityStore } from "../src/client/state/utilities.ts"
@@ -52,11 +51,11 @@ function readySettings(overrides: Partial<Settings> = {}): SettingsStore {
 
 describe("utility wire guards", () => {
   it("uses matching bilingual user-facing balance and automatic-check hints", () => {
-    expect(SETTINGS_ZH["settings.deepseekBalance.hint"]).toContain("已登录账号")
-    expect(SETTINGS_EN["settings.deepseekBalance.hint"]).toContain("signed-in account")
-    expect(SETTINGS_ZH["settings.autoCheckVersion.hint"]).toContain("手动检查")
-    expect(SETTINGS_EN["settings.autoCheckVersion.hint"]).toContain("manually")
-    for (const labels of [SETTINGS_EN, SETTINGS_ZH]) {
+    expect(zh["settings.deepseekBalance.hint"]).toContain("已登录账号")
+    expect(en["settings.deepseekBalance.hint"]).toContain("signed-in account")
+    expect(zh["settings.autoCheckVersion.hint"]).toContain("手动检查")
+    expect(en["settings.autoCheckVersion.hint"]).toContain("manually")
+    for (const labels of [en, zh]) {
       expect(labels["settings.deepseekBalance.hint"]).not.toMatch(/扩展模块|extension/)
       expect(labels["settings.autoCheckVersion.hint"]).not.toMatch(/扩展模块|extension/)
     }

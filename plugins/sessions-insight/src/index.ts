@@ -17,6 +17,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
 import { readSettings, type SettingsConfig } from "./config.ts"
+import { type CommandsServiceFace, registerRetrospectiveCommand } from "./host/commands/retrospective-command.ts"
 import { HandoffRunner } from "./host/handoff/handoff.ts"
 import type { SessionCommandsFace } from "./host/handoff/handoff.ts"
 import { clearListCache, preloadLists } from "./host/http/list-cache.ts"
@@ -57,6 +58,13 @@ export { extractBrief, NO_RECORD, BRIEF_LIMIT } from "./host/views/brief.ts"
 export { PRICING, lookupPrice } from "./host/views/pricing.ts"
 export { costOfSession } from "./host/views/cost.ts"
 export { searchSessions } from "./host/views/search.ts"
+export { buildRetrospective } from "./host/views/retrospective.ts"
+export {
+  COMMAND_NAME as RETROSPECTIVE_COMMAND_NAME,
+  formatRetrospectiveMarkdown,
+  parseCommandArgs,
+  registerRetrospectiveCommand,
+} from "./host/commands/retrospective-command.ts"
 export { AiTitleGenerator } from "./host/management/ai-title.ts"
 export { handleAiTitleSuggest } from "./host/http/ai-title-route.ts"
 export { SessionMetadataStore, metadataPathFrom } from "./host/management/store.ts"
@@ -128,6 +136,7 @@ export interface HostContext {
     callback: (
       ctx: AiTitleHost &
         UtilityServices & {
+          commands?: CommandsServiceFace
           effect: (setup: () => () => void, label?: string) => unknown
         },
     ) => void,
@@ -316,6 +325,14 @@ export function apply(ctx: HostContext, config: SettingsConfig = {}): () => void
     aiTitles,
     utilities,
   }
+  ctx.inject?.(["commands"], (child) => {
+    if (child.commands === undefined) return
+    const off = registerRetrospectiveCommand(child.commands, {
+      sources,
+      ...(deps.metadata === undefined ? {} : { metadata: deps.metadata }),
+    })
+    child.effect(() => off, "sessions-insight: slash command")
+  })
   const preload = { aborted: false }
   let timer: ReturnType<typeof setTimeout> | undefined
   const routes: WebRoute[] = [

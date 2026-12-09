@@ -115,6 +115,15 @@ export interface Usage {
   totalContext: number
 }
 
+/** Structured non-success detail recorded by DSH 0.2.1/0.2.2+ tool outcomes. */
+export type ToolOutcomeDetail =
+  | "recovery_outcome_unknown"
+  | "recovery_not_started"
+  | "cancelled"
+  | "approval_cancelled"
+  | "approval_unavailable"
+  | "permission_denied"
+
 /** One tool invocation and, when it came back, its result. */
 export interface ToolCall {
   id: string
@@ -122,8 +131,37 @@ export interface ToolCall {
   input: unknown
   output?: unknown
   status: "ok" | "error" | "unknown"
+  /** Finer DSH outcome classification when recorded in structured error codes. */
+  outcomeDetail?: ToolOutcomeDetail
+  /** Raw structured error code when present (e.g. ABORTED, TOOL_OUTCOME_UNKNOWN). */
+  errorCode?: string
+  /** True when the call came from an inner PTC dispatch (`tool/ptc-dispatch*`). */
+  inner?: boolean
   startedAt: number
   endedAt?: number
+}
+
+/** Optional DSH-specific lifecycle telemetry recorded from 0.2.1/0.2.2+ events. */
+export interface DshEventTelemetry {
+  recoveryOutcomeUnknown: number
+  recoveryNotStarted: number
+  cancelledCalls: number
+  approvalCancelled: number
+  approvalUnavailable: number
+  permissionDenied: number
+  deniedApprovals: number
+  innerCalls: number
+  innerFailures: number
+  llmRetries: number
+  llmRetryChains: number
+  jobsRegistered: number
+  jobsCompleted: number
+  jobsFailed: number
+  jobsKilled: number
+  jobsPending: number
+  cwdChanges: number
+  teamMembers: number
+  teamTasks: number
 }
 
 /** A point where the carried context was replaced or summarized. */
@@ -171,6 +209,8 @@ export interface Session {
   segments: string[]
   /** Machine-readable reason tokens for everything this IR could not say. */
   dataQuality: string[]
+  /** Optional DSH lifecycle telemetry when any extended event was observed. */
+  dshEvents?: DshEventTelemetry
 }
 
 /** A token count logged by the host. The only exact basis an adapter may use. */

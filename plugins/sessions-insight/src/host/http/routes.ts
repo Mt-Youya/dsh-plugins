@@ -43,6 +43,7 @@ import {
 import { SESSION_AI_TITLE_PATH } from "../../protocol/ai-title.ts"
 import type { InsightSessionDetail } from "../../protocol/insights.ts"
 import { SESSION_METADATA_PATH } from "../../protocol/management.ts"
+import { RETROSPECTIVE_PATH } from "../../protocol/retrospective.ts"
 import type { HandoffRunner } from "../handoff/handoff.ts"
 import { type AiTitleGenerator } from "../management/ai-title.ts"
 import { metadataTitle, projectSessions } from "../management/projection.ts"
@@ -64,6 +65,7 @@ import {
   workdirsListKey,
 } from "./list-cache.ts"
 import { handleSessionMetadata } from "./management-route.ts"
+import { handleRetrospective } from "./retrospective-route.ts"
 import { ask, route } from "./route-utils.ts"
 import type { RouteHandler, WebRoute } from "./server.ts"
 import { guardRequest, writeFail, writeOk } from "./server.ts"
@@ -81,6 +83,8 @@ export interface RouteDeps {
   version: string
   /** Search budget override (tests). */
   searchDeadlineMs?: number
+  /** Retrospective scan budget override (tests). */
+  retrospectiveDeadlineMs?: number
   /** Handoff runner; absent when the Host serves no gateway. */
   handoff?: HandoffRunner
   /** Price table override (tests). */
@@ -427,6 +431,7 @@ export function createRoutes(deps: RouteDeps): WebRoute[] {
     { kind: "exact", path: SESSION_METADATA_PATH, handler: handleSessionMetadata(deps) },
     { kind: "exact", path: SESSION_AI_TITLE_PATH, handler: handleAiTitleSuggest(deps) },
     { kind: "exact", path: SEARCH_PATH, handler: handleSearch(deps) },
+    { kind: "exact", path: RETROSPECTIVE_PATH, handler: handleRetrospective(deps) },
     { kind: "exact", path: COST_PATH, handler: handleCost(deps) },
     { kind: "exact", path: HANDOFF_PREPARE_PATH, handler: handleHandoffPrepare(deps) },
     { kind: "exact", path: HANDOFF_APPLY_PATH, handler: handleHandoffApply(deps) },

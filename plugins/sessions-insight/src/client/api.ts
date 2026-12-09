@@ -39,6 +39,7 @@ import {
   isHandoffStatusValue,
   isInsightSessionDetail,
   isMetadataValue,
+  isRetrospectiveValue,
   isSearchValue,
   isSessionMetadataValue,
   isSessionsValue,
@@ -46,6 +47,8 @@ import {
   isWorkdirsValue,
   type MetadataPatch,
   type MetadataValue,
+  RETROSPECTIVE_URL,
+  type RetrospectiveValue,
   SEARCH_URL,
   type SearchTier,
   type SearchValue,
@@ -101,6 +104,10 @@ export interface Api {
     cursor: number,
     signal?: AbortSignal,
   ): Promise<ApiResult<SearchValue>>
+  retrospective(
+    options: { days: number; sources?: readonly string[]; workdir?: string; tzOffsetMinutes?: number },
+    signal?: AbortSignal,
+  ): Promise<ApiResult<RetrospectiveValue>>
   cost(source: string, id: string, signal?: AbortSignal): Promise<ApiResult<CostValue>>
   handoffPrepare(source: string, id: string, signal?: AbortSignal): Promise<ApiResult<BriefValue>>
   handoffApply(
@@ -204,6 +211,19 @@ export function createApi(base = ""): Api {
         isSearchValue,
         signal,
       ),
+    retrospective: (options, signal) => {
+      const params = new URLSearchParams({
+        days: String(options.days),
+        tzOffset: String(options.tzOffsetMinutes ?? new Date().getTimezoneOffset()),
+      })
+      if (options.sources !== undefined && options.sources.length > 0) {
+        params.set("source", options.sources.join(","))
+      }
+      if (options.workdir !== undefined && options.workdir !== "") {
+        params.set("workdir", options.workdir)
+      }
+      return get(`${base}${RETROSPECTIVE_URL}?${params.toString()}`, isRetrospectiveValue, signal)
+    },
     cost: (source, id, signal) =>
       get(`${base}${COST_URL}?source=${encodeURIComponent(source)}&id=${encodeURIComponent(id)}`, isCostValue, signal),
     handoffPrepare: (source, id, signal) =>

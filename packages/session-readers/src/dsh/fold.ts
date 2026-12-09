@@ -15,7 +15,7 @@
  * @see docs/adr/0005-honest-attribution-residual.md
  */
 
-import type { Turn } from "@cyrusdoyle/dsh-session-contract"
+import type { DshEventTelemetry, Turn } from "@cyrusdoyle/dsh-session-contract"
 
 import { DshAttributionWindow } from "./attribution.ts"
 import { isCompactionConsistent, isCompactionEvent, readCompaction } from "./compaction.ts"
@@ -133,6 +133,13 @@ export class SessionFold {
   private readonly dataQuality: Set<string>
   private contextWindow: number | undefined
   private open: OpenTurn | undefined
+  private llmRetries = 0
+  private readonly llmRetryChains = new Set<string>()
+  private readonly jobs = new Map<string, "running" | "completed" | "failed" | "killed">()
+  private cwdChanges = 0
+  private lastCwd: string | undefined
+  private readonly teamMembers = new Set<string>()
+  private readonly teamTasks = new Set<string>()
 
   constructor(input: FoldInput) {
     this.projection = input.projection
@@ -140,6 +147,7 @@ export class SessionFold {
     this.dataQuality = input.dataQuality
     this.sessionId = input.header.id
     this.workdir = input.header.cwd
+    this.lastCwd = input.header.cwd
     this.createdAt = input.header.createdAt ?? Number.POSITIVE_INFINITY
   }
 
@@ -269,6 +277,69 @@ export class SessionFold {
         continue
       }
 
+      if (type === "approval/asked") {
+        this.ledger.recordApprovalAsked(data)
+        continue
+      }
+      if (type === "approval/decided") {
+        this.ledger.recordApprovalDecided(data)
+        continue
+      }
+      if (type === "llm/retry") {
+        this.llmRetries += 1
+        const retryId = stringField(data, "retryId")
+        if (retryId !== undefined && retryId !== "") this.llmRetryChains.add(retryId)
+        continue
+      }
+      if (type === "job/registered") {
+        const jobId = stringField(data, "jobId") ?? stringField(data, "id")
+        if (jobId !== undefined && jobId !== "") this.jobs.set(jobId, "running")
+        continue
+      }
+      if (type === "job/settled") {
+        const jobId = stringField(data, "jobId") ?? stringField(data, "id")
+        const status = stringField(data, "status")?.toLowerCase()
+        if (jobId !== undefined && jobId !== "") {
+          const settled = status === "completed" || status === "failed" || status === "killed" ? status : "completed"
+          this.jobs.set(jobId, settled)
+        }
+        continue
+      }
+      if (type === "working-directory/change") {
+        const nextCwd = stringField(data, "cwd")?.trim()
+        if (nextCwd !== undefined && nextCwd !== "" && nextCwd !== this.lastCwd) {
+          this.cwdChanges += 1
+          this.lastCwd = nextCwd
+        }
+        continue
+      }
+      if (type === "team/member") {
+        const member = objectField(data, "member")
+        const id = stringField(member, "id")
+        if (id !== undefined && id !== "") this.teamMembers.add(id)
+        continue
+      }
+      if (type === "team/task") {
+        const task = objectField(data, "task")
+        const id = stringField(task, "id")
+        if (id !== undefined && id !== "") this.teamTasks.add(id)
+        continue
+      }
+      if (type === "tool/ptc-dispatch-start") {
+        const current = this.ensureTurn(time, seq)
+        current.endSeq = seq
+        const id = this.ledger.addCall(data, time, true)
+        if (id !== undefined && !current.callIds.includes(id)) current.callIds.push(id)
+        continue
+      }
+      if (type === "tool/ptc-dispatch") {
+        const current = this.ensureTurn(time, seq)
+        current.endSeq = seq
+        if (time > current.endedAt) current.endedAt = time
+        this.ledger.addResult(data, time, true)
+        continue
+      }
+
       if (type === "tool/call") {
         const current = this.ensureTurn(time, seq)
         current.endSeq = seq
@@ -323,6 +394,35 @@ export class SessionFold {
       }
     }
     this.closeTurn()
+  }
+
+  /** Optional DSH lifecycle telemetry, omitted when every counter is zero. */
+  dshEvents(): DshEventTelemetry | undefined {
+    const toolStats = this.ledger.stats()
+    let jobsCompleted = 0
+    let jobsFailed = 0
+    let jobsKilled = 0
+    let jobsPending = 0
+    for (const status of this.jobs.values()) {
+      if (status === "completed") jobsCompleted += 1
+      else if (status === "failed") jobsFailed += 1
+      else if (status === "killed") jobsKilled += 1
+      else jobsPending += 1
+    }
+    const telemetry: DshEventTelemetry = {
+      ...toolStats,
+      llmRetries: this.llmRetries,
+      llmRetryChains: this.llmRetryChains.size,
+      jobsRegistered: this.jobs.size,
+      jobsCompleted,
+      jobsFailed,
+      jobsKilled,
+      jobsPending,
+      cwdChanges: this.cwdChanges,
+      teamMembers: this.teamMembers.size,
+      teamTasks: this.teamTasks.size,
+    }
+    return Object.values(telemetry).some((count) => count > 0) ? telemetry : undefined
   }
 
   private closeTurn(): void {

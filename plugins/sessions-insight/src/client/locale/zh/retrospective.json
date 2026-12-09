@@ -1,0 +1,234 @@
+{
+  "title": "跨会话回顾",
+  "subtitle": "按时间窗口聚合全部已配置来源的会话活动、摩擦信号、项目投入与工具使用习惯。",
+  "range": {
+    "0": "全部历史",
+    "7": "最近 7 天",
+    "14": "最近 14 天",
+    "30": "最近 30 天",
+    "90": "最近 90 天"
+  },
+  "project": {
+    "all": "全部项目"
+  },
+  "loading": "正在汇总跨会话数据…",
+  "error": "回顾数据加载失败：{detail}",
+  "empty": "当前筛选范围内没有会话记录。",
+  "emptyHint": "试试调大时间范围、切换项目或清除顶栏的来源筛选。",
+  "meta": "已扫描 {scanned} 个会话 · 用时 {elapsed} ms",
+  "truncated": "预算内已扫描 {scanned} 个会话，另有 {remaining} 个未纳入统计；可缩窄时间范围或指定项目。",
+  "kpi": {
+    "sessions": "会话数",
+    "turns": "总轮次",
+    "tools": "工具调用",
+    "toolsHint": "报错 {errors} 次",
+    "active": "活跃时长",
+    "tokens": "Token 用量",
+    "tokensHint": "覆盖 {covered}/{total} 个含 usage 会话",
+    "concurrency": "最高并发",
+    "concurrencyHint": "{overlapping} 个会话时段重叠 · {pairs} 对",
+    "concurrencySingle": "无同时重叠的会话"
+  },
+  "comparison": {
+    "title": "前后时段对比",
+    "subtitle": "将当前时间范围等分为前半段与后半段，比较投入变化。",
+    "prior": "前半段",
+    "current": "后半段",
+    "sessions": "会话数",
+    "turns": "轮次",
+    "tools": "工具调用",
+    "active": "活跃时长",
+    "tokens": "Token"
+  },
+  "trend": {
+    "title": "按日活动趋势",
+    "sessions": "会话",
+    "turns": "轮次",
+    "tools": "工具",
+    "tokens": "Token"
+  },
+  "hours": {
+    "title": "24 小时活跃分布",
+    "peak": "峰值 {hour}:00（{count}）"
+  },
+  "weekdays": {
+    "title": "星期分布"
+  },
+  "weekday": {
+    "0": "周一",
+    "1": "周二",
+    "2": "周三",
+    "3": "周四",
+    "4": "周五",
+    "5": "周六",
+    "6": "周日"
+  },
+  "projects": {
+    "title": "项目投入排行",
+    "colProject": "项目",
+    "colSessions": "会话",
+    "colTurns": "轮次",
+    "colActive": "活跃时长",
+    "colTools": "工具",
+    "colTokens": "Token",
+    "colTopTools": "常用工具",
+    "filterTip": "点击仅看该项目",
+    "clearFilter": "清除项目筛选"
+  },
+  "workAreas": {
+    "title": "工作领域分布",
+    "hint": "启发式归类；点击卡片可筛选下方会话明细"
+  },
+  "area": {
+    "software_engineering": "软件工程",
+    "research_writing": "研究写作",
+    "experiments_data": "实验与数据",
+    "documents_presentations": "文档与演示",
+    "skills_configuration": "技能与配置",
+    "web_sites": "前端与网页",
+    "general": "通用"
+  },
+  "sessionTypes": {
+    "title": "会话形态"
+  },
+  "type": {
+    "quick_check": "快问快答",
+    "multi_agent": "多智能体",
+    "tool_driven": "工具密集",
+    "research": "检索调研",
+    "conversation": "对话交流"
+  },
+  "tools": {
+    "title": "高频工具",
+    "errors": "{count} 错"
+  },
+  "mcp": {
+    "title": "MCP 服务"
+  },
+  "skills": {
+    "title": "跨会话 Skills",
+    "sessions": "{count} 会话"
+  },
+  "files": {
+    "title": "涉及文件后缀"
+  },
+  "none": "当前范围内暂无记录",
+  "drilldown": {
+    "title": "会话明细",
+    "hint": "点击任意一行直接打开该会话的逐轮上下文视图",
+    "filterActive": "当前聚焦：{label}",
+    "clearFocus": "显示全部",
+    "colSession": "会话",
+    "colProject": "项目",
+    "colDate": "日期",
+    "colTurns": "轮次",
+    "colTools": "工具",
+    "colTokens": "Token",
+    "open": "打开会话"
+  },
+  "commandHint": "也支持在 DSH 对话框运行 /sessions-insight 获取文字版回顾摘要",
+  "export": {
+    "privacy": "导出隐私级别",
+    "mode": {
+      "redacted": "脱敏 (redacted)",
+      "metrics": "仅指标 (metrics)",
+      "local": "本地 (local)"
+    },
+    "html": "导出 HTML",
+    "json": "导出 JSON"
+  },
+  "friction": {
+    "title": "摩擦与失败根因诊断",
+    "subtitle": "已过滤 rg / grep / git diff --quiet 等诊断性非零退出，避免误报。",
+    "clean": "当前范围内未检测到明显摩擦信号。",
+    "structuredFailures": "确认失败",
+    "diagnosticFiltered": "已过滤 {count} 次诊断性非零退出",
+    "unchangedRetries": "盲目重复重试",
+    "retryDetail": "变更后重试 {changed} · 轮询 {polling}",
+    "permissionBlocks": "权限拦截",
+    "correctionRate": "用户纠偏率",
+    "correctionDetail": "{corrections} / {messages} 条用户消息",
+    "causesTitle": "失败根因分布",
+    "signalsTitle": "摩擦信号明细",
+    "affectedSessions": "影响 {count} 个会话"
+  },
+  "cause": {
+    "permission_boundary": "权限与沙盒边界",
+    "timeout": "执行超时",
+    "missing_dependency": "缺少依赖或命令",
+    "encoding_locale": "编码 / Locale 错误",
+    "shell_syntax": "Shell / 语法错误",
+    "missing_path": "路径不存在",
+    "network_auth": "网络与鉴权异常",
+    "test_validation": "测试与校验失败",
+    "other": "其他原因"
+  },
+  "signal": {
+    "tool_failures": "工具确认失败",
+    "unchanged_retries": "无变更重复重试",
+    "state_change_retries": "状态变更后重试",
+    "polling_retries": "轮询等待重试",
+    "permission_blocks": "权限 / 审批拦截",
+    "user_corrections": "用户纠偏消息",
+    "llm_retries": "模型请求重试"
+  },
+  "rec": {
+    "title": "基于证据的改进建议",
+    "subtitle": "每条建议绑定实测数据并附可复制提示词；状态仅保存在当前浏览器。",
+    "priority": {
+      "high": "高优先",
+      "medium": "中优先"
+    },
+    "copy": "复制提示词",
+    "copied": "已复制",
+    "status": {
+      "todo": "待处理",
+      "trying": "尝试中",
+      "done": "已采纳"
+    },
+    "verification": {
+      "title": "补齐工具失败前的快速预检与门禁",
+      "why": "检测到 {failures} 次工具确认失败和 {retries} 次未修改参数的盲目重试。",
+      "prompt": "在执行改动或高耗时命令前，先检查环境依赖与文件路径；若工具报错，必须先分析报错根因并修改方案，禁止以完全相同参数重复盲目重试。"
+    },
+    "permissions": {
+      "title": "在 AGENTS.md 明确常用命令与目录权限边界",
+      "why": "检测到 {blocks} 次权限/沙盒拦截或审批拒绝。",
+      "prompt": "请先核对当前工作目录和沙盒权限边界，将只读探测、本地构建与需要外部网络/提权的步骤拆分开，只对必要命令申请权限。"
+    },
+    "task_contract": {
+      "title": "动工前先对齐目标与验收标准，减少中途纠偏",
+      "why": "检测到 {corrections} 条用户纠偏消息（纠偏率 {ratePct}%）。",
+      "prompt": "在修改代码前，先用 3-5 行列出你的理解、改动范围、边界取舍和验证方式，确认无歧义后再开始实现。"
+    },
+    "checkpoints": {
+      "title": "为长会话拆分阶段性检查点",
+      "why": "存在 {longSessions} 个超过 30 分钟的长会话或 {cancelled} 次中途取消。",
+      "prompt": "把本次任务拆成可独立验证的小里程碑；每完成一步立刻跑测试并简短汇报进度，必要时整理交接摘要开启新会话。"
+    },
+    "reusable_skill": {
+      "title": "将高频项目工作流沉淀为可复用 Skill",
+      "why": "项目「{project}」已有 {sessions} 个会话，适合固化高频步骤。",
+      "prompt": "请回顾我在项目 {project} 中最常重复的检查、构建和排查步骤，提炼一份简洁的 SKILL.md 或 AGENTS.md 约定供后续会话复用。"
+    }
+  },
+  "telemetry": {
+    "title": "DSH 生命周期遥测",
+    "subtitle": "来自 DSH 0.2.1/0.2.2+ 结构化事件；恢复与取消不计为工具失败。",
+    "recovery": "官方恢复",
+    "recoveryDetail": "结果未知 {unknown} · 未启动 {notStarted}",
+    "cancelled": "调用方取消",
+    "approval": "审批未授予",
+    "approvalDetail": "取消 {cancelled} · 不可用 {unavailable}",
+    "permission": "权限 / 审批拒绝",
+    "permissionDetail": "权限拒 {denied} · 人工拒 {rejected}",
+    "ptc": "PTC 内嵌子调用",
+    "ptcDetail": "失败 {failures}",
+    "llmRetries": "LLM 重试",
+    "llmRetriesDetail": "{chains} 条重试链",
+    "jobs": "后台任务",
+    "jobsDetail": "完成 {done} · 失败 {failed} · 运行中 {pending}",
+    "cwdTeam": "目录切换 / Team",
+    "cwdTeamDetail": "cwd 变更 {cwd} · 成员 {members} · 任务 {tasks}"
+  }
+}

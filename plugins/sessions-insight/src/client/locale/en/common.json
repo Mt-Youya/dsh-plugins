@@ -1,0 +1,318 @@
+{
+  "nav": {
+    "sessions": "Sessions",
+    "retrospective": "Retrospective"
+  },
+  "entry": {
+    "label": "Sessions Insight"
+  },
+  "toolbar": {
+    "sidebar": "Show/hide projects"
+  },
+  "search": {
+    "trigger": "Search sessions and turns…",
+    "tier": {
+      "fast": "Fast (metadata)",
+      "deep": "Deep (bodies)"
+    },
+    "enterDeep": "Enter = deep search",
+    "continue": "Continue scanning {count} more",
+    "deepMeta": "Deep: {scanned} scanned · {remaining} remaining",
+    "fastMeta": "Fast: all {scanned} sessions scanned",
+    "title": "Search sessions",
+    "placeholder": "Search turn text… (Esc to close)",
+    "empty": "No matches.",
+    "hint": "Type to search; ↑↓ to select, Enter to open the turn",
+    "scanning": "Scanning…",
+    "meta": "{scanned} sessions scanned in {elapsed} ms",
+    "truncated": "Budget ran out; {remaining} sessions were not scanned",
+    "complete": "All {scanned} sessions scanned",
+    "open": "Search (⌘K)",
+    "failures": "{count} sources failed",
+    "result": "{workdir} · turn {turn}",
+    "jump": "Open this turn"
+  },
+  "tree": {
+    "filter": "Filter projects",
+    "noMatch": "No project path contains “{query}”.",
+    "title": "Projects",
+    "loadingIndex": "Reading the three session indexes…",
+    "emptyAll": "No readable sessions in any source yet. Check the directories of the sources you use, or press Refresh.",
+    "showAll": "Show all {count}",
+    "clearSourceFilter": "Clear source filter",
+    "noSourceMatch": "No projects have sessions from the selected sources."
+  },
+  "sessions": {
+    "pick": "Pick a session on the left",
+    "pickHint": "Open a project and click any session to see what each turn actually fed the model.",
+    "untitled": "Untitled session",
+    "actions": "Session actions",
+    "delete": "Delete session",
+    "deleteConfirm": "Delete “{title}”? This permanently deletes the session’s original logs and cannot be undone.",
+    "deleteFailed": "Delete failed: {detail}",
+    "deleteShared": "This session shares logs with other Codex sessions and cannot be safely deleted.",
+    "headerHint": "The list reads file headers only; open a row to parse it",
+    "title": "Sessions",
+    "empty": "No sessions in this workdir.",
+    "unparsed": "not parsed",
+    "turns": "{count} turns"
+  },
+  "stats": {
+    "current": "Current context",
+    "noWindow": "window size not logged",
+    "windowShare": "{share} of {size} window",
+    "peak": "Peak",
+    "peakAt": "at turn {index}",
+    "turns": "Turns",
+    "compactionsLine": "{count} compactions · {tools} tool calls",
+    "loaded": "{count} loaded",
+    "cost": "Cost",
+    "costPending": "pricing pending or uncovered",
+    "costPriced": "priced per turn from the table",
+    "reconciledTurns": "{count} turns were scaled"
+  },
+  "detail": {
+    "composition": "Context composition",
+    "userInput": "User message"
+  },
+  "turns": {
+    "noInput": "(no user input this turn)",
+    "title": "Per-turn context",
+    "hint": "One row per turn; open one for part numbers and tool calls.",
+    "unknown": "Unknown",
+    "unknownNote": "The unattributed gap, never spread over the known parts",
+    "overCounted": "Estimates exceed the exact total by {tokens}",
+    "normalizedByParts": "No usage on this turn: the bar is normalized by parts",
+    "total": "Total",
+    "window": "window {size}",
+    "reconciled": "scaled by {factor}",
+    "notReconciled": "not scaled; the gap stands alone",
+    "compaction": "Compaction",
+    "compactionTransition": "{before} → {after}",
+    "compactionReplaced": "history replaced",
+    "compactionContinued": "history continues from a summary",
+    "tools": "Tool calls",
+    "subagents": "Subagent sessions",
+    "noTools": "No tool calls in this turn.",
+    "noSubagents": "No subagent sessions recorded for this turn.",
+    "selected": "Turn {index}"
+  },
+  "waterfall": {
+    "hint": "click a point to open that turn",
+    "title": "Cumulative level",
+    "caption": "Total context per turn; dashed lines are compactions",
+    "peak": "peak {tokens}"
+  },
+  "list": {
+    "refreshing": "refreshing…"
+  },
+  "handoff": {
+    "waiting": "Waiting for your answer. Open the DSH session to continue.",
+    "openExisting": "Open in DSH",
+    "language": "en",
+    "openSession": "Open new DSH session",
+    "openFailed": "Cannot open session: {detail}",
+    "progress": "Elapsed {seconds}s · {count} tool calls completed",
+    "tool": "Running tool: {tool}",
+    "thinking": "The model is working; waiting for the next activity",
+    "updated": "Last activity: {time}",
+    "pollError": "Cannot read progress; retrying: {detail}",
+    "button": "Hand off to DSH",
+    "title": "Hand off to DSH",
+    "preparing": "Building the brief…",
+    "cwd": "Workdir of the new session",
+    "cwdHint": "Must be explicit: omitting it makes DSH inherit its own launch directory and file the session under the wrong bucket.",
+    "brief": "Brief (six sections; editable before delivery)",
+    "files": "{count} files",
+    "decisions": "{count} decisions",
+    "open": "{count} open items",
+    "commands": "{count} verification commands",
+    "chars": "{count} chars",
+    "apply": "Deliver to DSH",
+    "applying": "Delivering…",
+    "polish": "Polish with a model",
+    "polishUnavailable": "This handoff is rule-extracted; model polishing is not wired yet",
+    "applyFailed": "Delivery failed: {detail}",
+    "state": {
+      "delivered": "Delivered — waiting for the model",
+      "running": "The model is running",
+      "succeeded": "Handoff succeeded (turn/end observed)",
+      "failed": "Handoff failed"
+    },
+    "polling": "Polling the target log every 600 ms until a turn/end appears",
+    "reason": "Reason: {reason}",
+    "evidence": "Evidence: turn/end seq={seq}",
+    "close": "Close"
+  },
+  "cost": {
+    "total": "Total {usd}",
+    "unpriced": "{count} unpriced turns",
+    "null": "—",
+    "tip": "Price table {version} · as of {asOf} · {currency}; uncovered models show —",
+    "turnTip": "Turn {index} · {model} · cache hit {rate}",
+    "provisional": "Preview price",
+    "reference": "ref {amount}",
+    "partialPrefix": "≥",
+    "noConvert": "The two tables are never converted or added together",
+    "tableLine": "{id}: {source} · as of {asOf}",
+    "unlistedTip": "Unlisted channels: {channels}",
+    "provisionalTip": "Part of this model’s rates is derived (cached input from a discount rule, cacheWrite as 1.25× input), not an officially listed number; source is a GPT-5.6 preview price round-up."
+  },
+  "session": {
+    "untitled": "Untitled session",
+    "firstInput": "first input",
+    "loading": "Parsing session…",
+    "error": "Read failed: {detail}",
+    "paging": "Turns {from}–{to} of {total}",
+    "loadMore": "Load more turns",
+    "loadingMore": "Loading…",
+    "noTurns": "This session has no parseable turns.",
+    "noTurnsHint": "The file exists but records no human input or usage, so no composition can be drawn.",
+    "quality": "Data quality",
+    "turnCount": "{count} turns"
+  },
+  "compactions": {
+    "count": "{count} compactions",
+    "range": "{before} → {after}",
+    "list": "Expand every boundary"
+  },
+  "panel": {
+    "refresh": "Refresh",
+    "loading": "Reading Host data…",
+    "retry": "Retry",
+    "updated": "Updated {time}"
+  },
+  "sources": {
+    "title": "Sources",
+    "available": "readable",
+    "unavailable": "unavailable",
+    "unavailableSummary": "{count} unavailable",
+    "unavailableList": "Unavailable sources",
+    "sessions": "{count} sessions",
+    "filterHint": "Click to filter to this source (multi-select)",
+    "filterActive": "Filtering by this source; click to remove",
+    "reason": {
+      "adapter-pending": "adapter not ready",
+      "root-missing": "root missing",
+      "root-unreadable": "root unreadable",
+      "adapter-error": "adapter error"
+    }
+  },
+  "workdirs": {
+    "title": "Workdirs",
+    "empty": "No Claude sessions found.",
+    "unknown": "(unknown workdir)",
+    "undecoded": "path decoded from the directory name"
+  },
+  "precision": {
+    "exact": "exact",
+    "estimate": "estimate"
+  },
+  "basis": {
+    "usage": "logged usage",
+    "chars-per-token": "chars per token",
+    "harness-projection": "harness projection",
+    "byte-length": "byte length",
+    "unattributed": "unattributed gap",
+    "tip": {
+      "chars-per-token": "calipers: text {text} chars/token, CJK {cjk}, schema {schema}",
+      "usage": "read from the logged usage, not estimated",
+      "harness-projection": "images projected at {px} pixels/token",
+      "byte-length": "converted from byte length",
+      "unattributed": "total minus the parts; never spread over a category"
+    }
+  },
+  "part": {
+    "system-prompt": "System prompt",
+    "tool-definitions": "Tool definitions",
+    "memory-instructions": "Memory & instructions",
+    "referenced-files": "Referenced files",
+    "history": "History",
+    "tool-results": "Tool results",
+    "images": "Images",
+    "user-input": "User input",
+    "assistant-output": "Assistant output",
+    "thinking": "Thinking"
+  },
+  "tools": {
+    "status": {
+      "ok": "ok",
+      "running": "running",
+      "error": "error",
+      "unknown": "no result"
+    },
+    "outcome": {
+      "recovery_outcome_unknown": "recovery · unknown",
+      "recovery_not_started": "recovery · not started",
+      "cancelled": "cancelled",
+      "approval_cancelled": "approval cancelled",
+      "approval_unavailable": "approval unavailable",
+      "permission_denied": "permission denied"
+    },
+    "innerBadge": "inner",
+    "showAll": "Show all {count}",
+    "showLess": "Show less",
+    "path": "path",
+    "command": "command",
+    "diff": "diff",
+    "output": "output",
+    "input": "input",
+    "truncated": "long content folded"
+  },
+  "subagents": {
+    "title": "Subagent sessions",
+    "files": "{count} attached files",
+    "none": "No subagent files recorded for this session.",
+    "main": "main file"
+  },
+  "empty": {
+    "noSources": "The Host serves no readable source.",
+    "noData": "No parseable data."
+  },
+  "error": {
+    "network": "Cannot reach the Host route"
+  },
+  "utility": {
+    "loading": "Checking…",
+    "balance": {
+      "title": "DeepSeek balance",
+      "unchecked": "Not refreshed yet",
+      "empty": "No balance available",
+      "disabled": "Balance display is disabled",
+      "missing-credentials": "No API key or signed-in account available",
+      "failed": "Balance query failed without a reason from the Host. Refresh; if it persists, check Host/plugin versions.",
+      "source": {
+        "api-key": "Source: API key",
+        "account": "Source: signed-in account"
+      },
+      "failure": {
+        "credential-error": "Credential lookup failed. Check Host credential settings and refresh.",
+        "unauthorized": "API authentication failed (401/403). Check the API key validity and permissions, then refresh; another account will not be used automatically.",
+        "account-unauthorized": "Account authentication failed. Sign in to the DeepSeek account again and refresh.",
+        "rate-limited": "Rate limited (429); wait before refreshing and avoid repeated queries.",
+        "timeout": "Balance query timed out. Check the network and retry.",
+        "network": "Cannot reach the balance service. Check network or proxy settings and refresh.",
+        "http-error": "The balance service returned an HTTP error; retry later.",
+        "invalid-response": "Incompatible balance response. Check Host/plugin compatibility and refresh.",
+        "account-error": "Host account balance service failed. Sign in to the DeepSeek account again and refresh.",
+        "host-unavailable": "Cannot access the Host balance route. Check that the plugin is loaded, the Host version supports balances, and the Host is signed in and reachable."
+      },
+      "unavailable": "API balance is not available for use",
+      "bonus": "Bonus wallet",
+      "refresh": "Refresh balance",
+      "recharge": "Top up on DeepSeek",
+      "hint": "When enabled, queries api.deepseek.com for the balance, using the credential reference configured for the DeepSeek official adapter (default DEEPSEEK_API_KEY) and falling back to the signed-in account. The plugin stores no key; currencies are shown separately."
+    },
+    "version": {
+      "title": "Plugin version",
+      "unchecked": "Not checked yet",
+      "disabled": "Automatic checks are off; you can still check manually",
+      "failed": "Version check failed; please retry",
+      "current": "Up to date · {version}",
+      "update": "New version available · {version}",
+      "check": "Check for updates",
+      "open": "View update on npm",
+      "hint": "When enabled, checks registry.npmjs.org for a newer version of the installed package; manual checks still work when it is off."
+    }
+  }
+}

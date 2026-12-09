@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { Api, ApiResult } from "../src/client/api.ts"
-import { MANAGEMENT_EN, MANAGEMENT_ZH } from "../src/client/locale/dictionaries/management.ts"
+import enManagement from "../src/client/locale/en/management.json"
+import zhManagement from "../src/client/locale/zh/management.json"
 import type { TreeSession } from "../src/client/model/tree.ts"
 import type { ManagementApi } from "../src/client/state/management.ts"
 import { useSessionManagement } from "../src/client/state/use-session-management.ts"
@@ -35,7 +36,8 @@ vi.mock("react", () => ({
 }))
 vi.mock("../src/client/locale/index.ts", () => ({
   t: (key: string, params?: Record<string, unknown>) => {
-    const text = (MANAGEMENT_EN as Record<string, string>)[key] ?? key
+    const shortKey = key.startsWith("management.") ? key.slice("management.".length) : key
+    const text = (enManagement as Record<string, string>)[shortKey] ?? key
     return text.replace(/\{(\w+)\}/g, (whole, name: string) => String(params?.[name] ?? whole))
   },
 }))
@@ -246,8 +248,8 @@ describe("mutation lifecycle", () => {
 })
 
 it("AI labels have matching language keys and explicit privacy/cost wording", () => {
-  expect(Object.keys(MANAGEMENT_EN).toSorted()).toEqual(Object.keys(MANAGEMENT_ZH).toSorted())
-  expect(MANAGEMENT_ZH["management.aiConfirm"]).toContain("少量用户输入")
-  expect(MANAGEMENT_ZH["management.aiConfirm"]).toContain("当前默认模型")
-  expect(MANAGEMENT_ZH["management.aiConfirm"]).toContain("费用")
+  expect(Object.keys(enManagement).toSorted()).toEqual(Object.keys(zhManagement).toSorted())
+  expect(zhManagement.aiConfirm).toContain("少量用户输入")
+  expect(zhManagement.aiConfirm).toContain("当前默认模型")
+  expect(zhManagement.aiConfirm).toContain("费用")
 })

@@ -35,9 +35,13 @@ describe("apply", () => {
     let activate: ((child: AiTitleHost & { effect: (setup: () => () => void) => unknown }) => void) | undefined
     let releaseChild: (() => void) | undefined
     ctx.inject = vi.fn((services, callback) => {
-      expect([["llm", "agentDefaultModel"], ["credentials"], ["deepseekAccount"], ["settings"]]).toContainEqual(
-        services,
-      )
+      expect([
+        ["llm", "agentDefaultModel"],
+        ["credentials"],
+        ["deepseekAccount"],
+        ["settings"],
+        ["commands"],
+      ]).toContainEqual(services)
       if (services[0] === "llm") activate = callback
     })
     const dispose = apply(ctx)
@@ -189,6 +193,32 @@ describe("apply", () => {
     dispose()
     expect(table.size).toBe(0)
     apply(ctx)()
+  })
+
+  it("registers and disposes the /sessions-insight command when the commands service is present", () => {
+    vi.useFakeTimers()
+    vi.spyOn(lists, "preloadLists").mockResolvedValue()
+    const { ctx } = webServer()
+    const unregister = vi.fn()
+    const register = vi.fn(() => unregister)
+    let releaseCommands: (() => void) | undefined
+    ctx.inject = vi.fn((services, callback) => {
+      if (services[0] === "commands") {
+        callback({
+          commands: { register },
+          effect: (setup: () => () => void) => {
+            releaseCommands = setup()
+            return releaseCommands
+          },
+        } as never)
+      }
+    })
+    const dispose = apply(ctx)
+    expect(register).toHaveBeenCalledTimes(1)
+    expect((register.mock.calls[0] as unknown as [{ name: string }])[0].name).toBe("sessions-insight")
+    releaseCommands?.()
+    expect(unregister).toHaveBeenCalledTimes(1)
+    dispose()
   })
 
   it("leaves nothing registered when a later route collides", () => {

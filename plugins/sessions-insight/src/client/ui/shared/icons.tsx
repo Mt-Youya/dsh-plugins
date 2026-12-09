@@ -163,6 +163,7 @@ const GLYPHS = {
   handoff: "M3 8h9M9 4.5 12.5 8 9 11.5",
   trash: "M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 6v5M9 6v5",
   close: "M4 4l8 8M12 4l-8 8",
+  chart: "M2.5 13h11M4.5 13V8.5M8 13V4.5M11.5 13V6.8",
 } as const
 
 /** Names of {@link GLYPHS}. */

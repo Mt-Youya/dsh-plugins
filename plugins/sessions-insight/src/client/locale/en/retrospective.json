@@ -1,0 +1,234 @@
+{
+  "title": "Cross-Session Retrospective",
+  "subtitle": "Aggregate session activity, friction signals, project focus, and tool habits across all configured sources.",
+  "range": {
+    "0": "All history",
+    "7": "Last 7 days",
+    "14": "Last 14 days",
+    "30": "Last 30 days",
+    "90": "Last 90 days"
+  },
+  "project": {
+    "all": "All projects"
+  },
+  "loading": "Aggregating cross-session insights…",
+  "error": "Failed to load retrospective: {detail}",
+  "empty": "No sessions matched the current filter.",
+  "emptyHint": "Try widening the time range, picking another project, or clearing source filters.",
+  "meta": "{scanned} sessions scanned · {elapsed} ms",
+  "truncated": "Scanned {scanned} sessions within budget ({remaining} remaining); narrow the range or project.",
+  "kpi": {
+    "sessions": "Sessions",
+    "turns": "Turns",
+    "tools": "Tool calls",
+    "toolsHint": "{errors} errors",
+    "active": "Active time",
+    "tokens": "Tokens",
+    "tokensHint": "{covered}/{total} sessions with usage",
+    "concurrency": "Peak concurrent",
+    "concurrencyHint": "{overlapping} overlapping · {pairs} pairs",
+    "concurrencySingle": "No overlapping sessions"
+  },
+  "comparison": {
+    "title": "Period Comparison",
+    "subtitle": "Splits the selected range into prior and current halves to compare activity shifts.",
+    "prior": "Prior half",
+    "current": "Current half",
+    "sessions": "Sessions",
+    "turns": "Turns",
+    "tools": "Tool calls",
+    "active": "Active time",
+    "tokens": "Tokens"
+  },
+  "trend": {
+    "title": "Daily Activity Trend",
+    "sessions": "Sessions",
+    "turns": "Turns",
+    "tools": "Tools",
+    "tokens": "Tokens"
+  },
+  "hours": {
+    "title": "24-Hour Distribution",
+    "peak": "Peak {hour}:00 ({count})"
+  },
+  "weekdays": {
+    "title": "Weekday Distribution"
+  },
+  "weekday": {
+    "0": "Mon",
+    "1": "Tue",
+    "2": "Wed",
+    "3": "Thu",
+    "4": "Fri",
+    "5": "Sat",
+    "6": "Sun"
+  },
+  "projects": {
+    "title": "Projects Breakdown",
+    "colProject": "Project",
+    "colSessions": "Sessions",
+    "colTurns": "Turns",
+    "colActive": "Active",
+    "colTools": "Tools",
+    "colTokens": "Tokens",
+    "colTopTools": "Top tools",
+    "filterTip": "Click to filter by this project",
+    "clearFilter": "Clear project filter"
+  },
+  "workAreas": {
+    "title": "Work Areas",
+    "hint": "Heuristic grouping; click a card to focus the session list below"
+  },
+  "area": {
+    "software_engineering": "Software engineering",
+    "research_writing": "Research & writing",
+    "experiments_data": "Experiments & data",
+    "documents_presentations": "Docs & slides",
+    "skills_configuration": "Skills & config",
+    "web_sites": "Web & frontend",
+    "general": "General"
+  },
+  "sessionTypes": {
+    "title": "Session Types"
+  },
+  "type": {
+    "quick_check": "Quick check",
+    "multi_agent": "Multi-agent",
+    "tool_driven": "Tool-driven",
+    "research": "Research",
+    "conversation": "Conversation"
+  },
+  "tools": {
+    "title": "Top Tools",
+    "errors": "{count} err"
+  },
+  "mcp": {
+    "title": "MCP Servers"
+  },
+  "skills": {
+    "title": "Cross-Session Skills",
+    "sessions": "{count} sessions"
+  },
+  "files": {
+    "title": "File Types"
+  },
+  "none": "No data in current range",
+  "drilldown": {
+    "title": "Sessions",
+    "hint": "Click any row to open its per-turn context view",
+    "filterActive": "Focused: {label}",
+    "clearFocus": "Show all",
+    "colSession": "Session",
+    "colProject": "Project",
+    "colDate": "Date",
+    "colTurns": "Turns",
+    "colTools": "Tools",
+    "colTokens": "Tokens",
+    "open": "Open session"
+  },
+  "commandHint": "Also available in chat via /sessions-insight",
+  "export": {
+    "privacy": "Export privacy mode",
+    "mode": {
+      "redacted": "Redacted",
+      "metrics": "Metrics only",
+      "local": "Local"
+    },
+    "html": "Export HTML",
+    "json": "Export JSON"
+  },
+  "friction": {
+    "title": "Friction & Failure Root Causes",
+    "subtitle": "Diagnostic non-zero exits (rg, grep, git diff --quiet) are excluded from failures.",
+    "clean": "No significant friction signals detected in this range.",
+    "structuredFailures": "Confirmed failures",
+    "diagnosticFiltered": "{count} diagnostic non-zero exits excluded",
+    "unchangedRetries": "Unchanged retries",
+    "retryDetail": "After change {changed} · polling {polling}",
+    "permissionBlocks": "Permission blocks",
+    "correctionRate": "User correction rate",
+    "correctionDetail": "{corrections} / {messages} user messages",
+    "causesTitle": "Failure Root Causes",
+    "signalsTitle": "Friction Signals",
+    "affectedSessions": "{count} sessions affected"
+  },
+  "cause": {
+    "permission_boundary": "Permission / sandbox",
+    "timeout": "Timeout",
+    "missing_dependency": "Missing dependency",
+    "encoding_locale": "Encoding / locale",
+    "shell_syntax": "Shell / syntax",
+    "missing_path": "Missing path",
+    "network_auth": "Network / auth",
+    "test_validation": "Test / validation",
+    "other": "Other"
+  },
+  "signal": {
+    "tool_failures": "Confirmed tool failures",
+    "unchanged_retries": "Unchanged retries",
+    "state_change_retries": "Retries after state change",
+    "polling_retries": "Polling retries",
+    "permission_blocks": "Permission / approval blocks",
+    "user_corrections": "User corrections",
+    "llm_retries": "LLM request retries"
+  },
+  "rec": {
+    "title": "Evidence-Backed Recommendations",
+    "subtitle": "Each item links to measured evidence with a copyable prompt; status stays in your browser.",
+    "priority": {
+      "high": "High",
+      "medium": "Medium"
+    },
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "status": {
+      "todo": "To do",
+      "trying": "Trying",
+      "done": "Done"
+    },
+    "verification": {
+      "title": "Add pre-flight checks before failing tool calls",
+      "why": "Observed {failures} confirmed tool failures and {retries} unchanged retries.",
+      "prompt": "Before running edits or heavy commands, verify paths and dependencies first. On tool failure, diagnose the root cause and adjust arguments rather than retrying unchanged."
+    },
+    "permissions": {
+      "title": "Document sandbox & command boundaries in AGENTS.md",
+      "why": "Observed {blocks} permission blocks or rejected approvals.",
+      "prompt": "Respect the workspace sandbox boundary: split read-only checks and local builds from commands that need network or elevated permissions."
+    },
+    "task_contract": {
+      "title": "Align on scope & verification before coding",
+      "why": "Observed {corrections} user corrections ({ratePct}% correction rate).",
+      "prompt": "Before editing files, summarize your understanding, scope, tradeoffs, and verification plan in 3–5 lines so we catch mismatches early."
+    },
+    "checkpoints": {
+      "title": "Break long sessions into verifiable checkpoints",
+      "why": "Observed {longSessions} sessions over 30m or {cancelled} cancelled tool calls.",
+      "prompt": "Split this task into small, independently verified milestones; run checks after each step and hand off cleanly when context grows large."
+    },
+    "reusable_skill": {
+      "title": "Extract recurring project workflow into a Skill",
+      "why": "Project “{project}” has {sessions} sessions with repeatable workflow patterns.",
+      "prompt": "Review my recurring build, check, and debugging workflows in {project} and draft a concise SKILL.md or AGENTS.md section we can reuse."
+    }
+  },
+  "telemetry": {
+    "title": "DSH Lifecycle Telemetry",
+    "subtitle": "From DSH 0.2.1/0.2.2+ structured events; recovery & cancellation are never counted as failures.",
+    "recovery": "Host recovery",
+    "recoveryDetail": "unknown {unknown} · not started {notStarted}",
+    "cancelled": "Caller cancelled",
+    "approval": "Approval non-grant",
+    "approvalDetail": "cancelled {cancelled} · unavailable {unavailable}",
+    "permission": "Permission / rejected",
+    "permissionDetail": "denied {denied} · rejected {rejected}",
+    "ptc": "Inner PTC calls",
+    "ptcDetail": "{failures} failed",
+    "llmRetries": "LLM retries",
+    "llmRetriesDetail": "{chains} retry chains",
+    "jobs": "Background jobs",
+    "jobsDetail": "done {done} · fail {failed} · pending {pending}",
+    "cwdTeam": "CWD / Team",
+    "cwdTeamDetail": "{cwd} cwd · {members} members · {tasks} tasks"
+  }
+}

@@ -229,6 +229,8 @@ export async function readDshSession(path: string, options: DshReadOptions = {})
     dataQuality: [...dataQuality],
   }
   if (fold.title !== undefined) session.title = fold.title
+  const dshEvents = fold.dshEvents()
+  if (dshEvents !== undefined) session.dshEvents = dshEvents
 
   const stats: DshReadStats = {
     path,

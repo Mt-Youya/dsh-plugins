@@ -1,0 +1,41 @@
+{
+  "title": "Settings",
+  "back": "Back to sessions",
+  "intro": "Choose the modules to display. Turns always remain available; disabling the active tab returns to Turns.",
+  "modules": "Session modules",
+  "utilities": "Utilities",
+  "sessionOverview": {
+    "label": "Session overview",
+    "hint": "Show context, cost and session statistics."
+  },
+  "skillsTab": {
+    "label": "Skills tab",
+    "hint": "Show skill usage and the corresponding turns."
+  },
+  "waterfall": {
+    "label": "Cumulative level chart",
+    "hint": "Show context levels on the Turns page."
+  },
+  "defaultToolsExpanded": {
+    "label": "Expand tool list by default",
+    "hint": "Show all tool calls when opening a session; they can still be collapsed manually."
+  },
+  "deepseekBalance": {
+    "label": "DeepSeek balance display",
+    "hint": "Show DeepSeek balance in the main panel; enabling it calls api.deepseek.com and reads the credential reference configured for the DeepSeek official adapter (default DEEPSEEK_API_KEY), falling back to the signed-in account."
+  },
+  "autoCheckVersion": {
+    "label": "Automatically check versions",
+    "hint": "Automatically check registry.npmjs.org for a newer installed package; you can still check manually below when this is off."
+  },
+  "summary": "Sessions Insight: switches for session modules and utilities, saved by the Host.",
+  "readonly": "Settings are read-only until the Host configuration form is ready and writable.",
+  "loading": "Loading settings…",
+  "unavailable": "The Host does not expose an editable settings form yet.",
+  "requiresHost": "The settings form requires DSH 0.2.1-rc.5 or newer; upgrade and restart the Host, then retry.",
+  "readFailed": "Reading settings failed: {detail}",
+  "retry": "Retry",
+  "saveFailed": "Settings were not saved. Retry; the displayed values follow the Host.",
+  "saving": "Saving…",
+  "saved": "Saved by the Host and applied immediately."
+}

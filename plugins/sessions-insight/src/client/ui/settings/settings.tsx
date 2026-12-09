@@ -101,7 +101,7 @@ function SettingsSwitch({
     <div className="flex items-center justify-between gap-4 border-b border-line-soft p-4 last:border-b-0">
       <div className="flex min-w-0 flex-col gap-1">
         <label id={`${id}-${name}`} htmlFor={`${id}-${name}-switch`} className="text-sm font-medium">
-          {t(`settings.${name}`)}
+          {t(`settings.${name}.label`)}
         </label>
         <p id={`${id}-${name}-hint`} className="m-0 text-xs text-fg-dim">
           {t(`settings.${name}.hint`)}

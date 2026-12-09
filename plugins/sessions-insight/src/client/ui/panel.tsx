@@ -1,23 +1,6 @@
 /**
- * The panel: workdir → session → turn, with the five views the milestone asks
- * for (composition, cumulative level, tool detail, compaction boundaries,
- * subagent tree) plus ⌘K search.
- *
- * Rules that shape this component:
- * - one source failing never blanks the page: its pill says why, its rows are
- *   missing from the merged tree, and a `failures` notice names it;
- * - a session is identified by `source + id`, because three corpora hand out
- *   uuids and they are not interchangeable;
- * - the page is loaded a window of turns at a time and appended, so a session
- *   with hundreds of turns never renders in one go;
- * - every number printed comes from a `Measure`, through `MeasureValue`.
- *
- * Layout: the panel fills the Host's main slot and never sets a pixel height of
- * its own. The tree and the two session columns each scroll on their own; below
- * the container breakpoint the session pane collapses to one scrolling column.
- * Settings opens as an overlay above that layout, so the session tree and its
- * scroll state stay mounted while the overlay is open.
- * This module only orchestrates — every view lives in its own file.
+ * The panel: workdir → session → turn, cross-session retrospective view, ⌘K
+ * search, and settings overlay.
  *
  * @module @cyrusdoyle/dsh-sessions-insight/client/panel
  */
@@ -44,11 +27,12 @@ import { SettingsStore, useSettings } from "../state/settings.ts"
 import { applySessionMetadata, sameSession, useSessionDetail } from "../state/use-session-detail.ts"
 import type { SessionRef } from "../state/use-session-detail.ts"
 import { UtilityStore } from "../state/utilities.ts"
-import { Toolbar } from "./chrome/toolbar.tsx"
+import { type PanelView, Toolbar } from "./chrome/toolbar.tsx"
 import { HandoffDialog } from "./overlays/handoff.tsx"
 import { SearchPalette, type SearchTarget } from "./overlays/search-palette.tsx"
 import { SettingsOverlay } from "./overlays/settings-overlay.tsx"
 import { PANEL_ROOT_STYLE } from "./panel-style.ts"
+import { RetrospectiveView } from "./retrospective/retrospective-view.tsx"
 import { SessionPane } from "./session/session-pane.tsx"
 import type { SettingsSections } from "./settings/settings.tsx"
 import { makeUtilitySections, UtilityStrip } from "./settings/utilities.tsx"
@@ -74,7 +58,7 @@ export interface ContextInsightPanelProps {
   settingsStore?: SettingsStore
   settingsSections?: SettingsSections
   utilityStore?: UtilityStore
-  initialPage?: "sessions" | "settings"
+  initialPage?: "sessions" | "retrospective" | "settings"
 }
 
 /**
@@ -98,10 +82,9 @@ export function ContextInsightPanel({
     [settingsSections, utilities, store],
   )
   const settings = useSettings(store, api).value
-  const [page, setPage] = useState(initialPage)
-  // Settings opens above the live panel; only the overlay unmounts on close, so
-  // the session tree keeps its scroll positions, selected tab and dialogs.
-  const closeSettings = useCallback(() => setPage("sessions"), [])
+  const [view, setView] = useState<PanelView>(initialPage === "retrospective" ? "retrospective" : "sessions")
+  const [settingsOpen, setSettingsOpen] = useState(initialPage === "settings")
+  const closeSettings = useCallback(() => setSettingsOpen(false), [])
   const cache = clientListCache()
   const [boot, setBoot] = useState<Boot>(() =>
     cache.sources === undefined || cache.workdirs === undefined
@@ -298,6 +281,7 @@ export function ContextInsightPanel({
 
   const jumpTo = useCallback((target: SearchTarget) => {
     setSearchOpen(false)
+    setView("sessions")
     setWorkdir(target.workdir)
     setPendingJump({ ref: { source: target.source, id: target.sessionId }, turn: target.turnIndex })
     setSelected({ source: target.source, id: target.sessionId })
@@ -330,6 +314,40 @@ export function ContextInsightPanel({
     ...(sessionList.kind === "ready" ? sessionList.failures : []),
   ]
 
+  const handleOpenRetroSession = useCallback((row: { source: ContextSource; id: string; workdir: string }) => {
+    setView("sessions")
+    setWorkdir(row.workdir)
+    setPendingJump(null)
+    setSelected({ source: row.source, id: row.id })
+  }, [])
+  const handleSelectTree = useCallback((next: SessionRef & { workdir?: string }) => {
+    setSelected(next)
+    setPendingJump(null)
+    if (next.workdir !== undefined) setWorkdir(next.workdir)
+  }, [])
+  const handleDeleted = useCallback(
+    (deleted: { source: ContextSource; id: string; workdir: string }) => {
+      setSelected((cur) => (cur?.source === deleted.source && cur.id === deleted.id ? null : cur))
+      setPendingJump((cur) => (cur?.ref.source === deleted.source && cur.ref.id === deleted.id ? null : cur))
+      cache.remove(deleted)
+      setBoot((cur) =>
+        cur.kind !== "ready"
+          ? cur
+          : {
+              ...cur,
+              sources: cache.sources?.sources ?? cur.sources,
+              workdirs: cache.workdirs?.workdirs ?? cur.workdirs,
+            },
+      )
+      setSessionList((cur) =>
+        cur.kind !== "ready"
+          ? cur
+          : { ...cur, sessions: cur.sessions.filter((r) => r.source !== deleted.source || r.id !== deleted.id) },
+      )
+    },
+    [cache],
+  )
+
   const tree =
     boot.kind === "ready" ? (
       <ProjectTree
@@ -340,35 +358,8 @@ export function ContextInsightPanel({
         selected={selected}
         sourceFilter={sourceFilter}
         onClearSourceFilter={clearSourceFilter}
-        onSelect={(next) => {
-          setSelected(next)
-          setPendingJump(null)
-          if (next.workdir !== undefined) setWorkdir(next.workdir)
-        }}
-        onDeleted={(deleted) => {
-          setSelected((current) => (current?.source === deleted.source && current.id === deleted.id ? null : current))
-          setPendingJump((current) =>
-            current?.ref.source === deleted.source && current.ref.id === deleted.id ? null : current,
-          )
-          cache.remove(deleted)
-          setBoot((current) =>
-            current.kind !== "ready"
-              ? current
-              : {
-                  ...current,
-                  sources: cache.sources?.sources ?? current.sources,
-                  workdirs: cache.workdirs?.workdirs ?? current.workdirs,
-                },
-          )
-          setSessionList((current) =>
-            current.kind !== "ready"
-              ? current
-              : {
-                  ...current,
-                  sessions: current.sessions.filter((row) => row.source !== deleted.source || row.id !== deleted.id),
-                },
-          )
-        }}
+        onSelect={handleSelectTree}
+        onDeleted={handleDeleted}
         loading={false}
       />
     ) : (
@@ -427,8 +418,8 @@ export function ContextInsightPanel({
       <div
         className="flex min-h-0 min-w-0 flex-1 flex-col"
         data-dsh-sessions-insight-layer="sessions"
-        aria-hidden={page === "settings" ? true : undefined}
-        inert={page === "settings" ? true : undefined}
+        aria-hidden={settingsOpen ? true : undefined}
+        inert={settingsOpen ? true : undefined}
       >
         <Toolbar
           sources={sourceEntries}
@@ -439,7 +430,9 @@ export function ContextInsightPanel({
           onToggleSidebar={() => setSidebarOpen((open) => !open)}
           onSearch={() => setSearchOpen(true)}
           onRefresh={retry}
-          onSettings={() => setPage("settings")}
+          onSettings={() => setSettingsOpen(true)}
+          view={view}
+          onChangeView={setView}
         />
         <UtilityStrip store={utilities} settingsStore={store} />
         {failures.length === 0 ? null : (
@@ -451,19 +444,33 @@ export function ContextInsightPanel({
             ))}
           </div>
         )}
-        <div
-          className={
-            sidebarOpen
-              ? "grid min-h-0 flex-1 grid-cols-[clamp(220px,30cqw,300px)_minmax(0,1fr)]"
-              : "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]"
-          }
-        >
-          {sidebarOpen ? <aside className="min-h-0 min-w-0 border-e border-line-soft bg-sidebar">{tree}</aside> : null}
-          <main className="@container min-h-0 min-w-0">{pane}</main>
-        </div>
+        {view === "retrospective" ? (
+          <main className="@container flex min-h-0 min-w-0 flex-1 flex-col">
+            <RetrospectiveView
+              api={api}
+              sourceFilter={sourceFilter}
+              workdirs={boot.kind === "ready" ? boot.workdirs : []}
+              refreshToken={reloadToken}
+              onOpenSession={handleOpenRetroSession}
+            />
+          </main>
+        ) : (
+          <div
+            className={
+              sidebarOpen
+                ? "grid min-h-0 flex-1 grid-cols-[clamp(220px,30cqw,300px)_minmax(0,1fr)]"
+                : "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]"
+            }
+          >
+            {sidebarOpen ? (
+              <aside className="min-h-0 min-w-0 border-e border-line-soft bg-sidebar">{tree}</aside>
+            ) : null}
+            <main className="@container min-h-0 min-w-0">{pane}</main>
+          </div>
+        )}
       </div>
 
-      <SettingsOverlay open={page === "settings"} store={store} api={api} sections={sections} onClose={closeSettings} />
+      <SettingsOverlay open={settingsOpen} store={store} api={api} sections={sections} onClose={closeSettings} />
 
       {searchOpen ? <SearchPalette api={api} onClose={() => setSearchOpen(false)} onOpenTurn={jumpTo} /> : null}
       {handoffFor === null ? null : (

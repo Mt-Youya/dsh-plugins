@@ -1,0 +1,318 @@
+{
+  "nav": {
+    "sessions": "会话",
+    "retrospective": "回顾"
+  },
+  "entry": {
+    "label": "会话洞察"
+  },
+  "toolbar": {
+    "sidebar": "显示/隐藏项目栏"
+  },
+  "search": {
+    "trigger": "搜索会话与轮次…",
+    "tier": {
+      "fast": "快搜（元数据）",
+      "deep": "深搜（正文）"
+    },
+    "enterDeep": "Enter 深搜",
+    "continue": "继续扫描剩余 {count} 个",
+    "deepMeta": "深搜：扫过 {scanned} · 剩余 {remaining}",
+    "fastMeta": "快搜：已扫全部 {scanned} 个会话",
+    "title": "搜索会话",
+    "placeholder": "搜索轮次正文…（Esc 关闭）",
+    "empty": "没有命中。",
+    "hint": "输入后即搜；↑↓ 选择，Enter 跳转到该轮",
+    "scanning": "正在扫描…",
+    "meta": "扫过 {scanned} 个会话，用时 {elapsed} ms",
+    "truncated": "预算内未扫完，还剩 {remaining} 个会话",
+    "complete": "已扫完 {scanned} 个会话",
+    "open": "搜索（⌘K）",
+    "failures": "{count} 个来源失败",
+    "result": "{workdir} · 第 {turn} 轮",
+    "jump": "跳转到该轮"
+  },
+  "tree": {
+    "filter": "筛选项目",
+    "noMatch": "没有路径包含「{query}」的项目。",
+    "title": "项目",
+    "loadingIndex": "正在读取三源会话索引…",
+    "emptyAll": "还没有任何来源的可读会话。检查你在用的那些来源目录是否存在，或点右上角「刷新」。",
+    "showAll": "显示全部 {count} 条",
+    "clearSourceFilter": "清除来源筛选",
+    "noSourceMatch": "所选来源下没有可显示的项目。"
+  },
+  "sessions": {
+    "pick": "从左侧选一个会话",
+    "pickHint": "展开项目，点开任一会话，就能看到它每一轮实际喂给模型的上下文。",
+    "untitled": "未命名会话",
+    "actions": "会话操作",
+    "delete": "删除会话",
+    "deleteConfirm": "确定删除「{title}」？这会永久删除该会话的原始日志，无法撤销。",
+    "deleteFailed": "删除失败：{detail}",
+    "deleteShared": "此会话与其他 Codex 会话共用日志，无法安全删除。",
+    "headerHint": "列表仅读文件头，点开才解析",
+    "title": "会话",
+    "empty": "该工作目录下没有会话。",
+    "unparsed": "未解析",
+    "turns": "{count} 轮"
+  },
+  "stats": {
+    "current": "当前上下文",
+    "noWindow": "日志未记录窗口大小",
+    "windowShare": "占窗口 {share} · {size}",
+    "peak": "峰值",
+    "peakAt": "出现在第 {index} 轮",
+    "turns": "轮次",
+    "compactionsLine": "{count} 个压缩点 · {tools} 次工具调用",
+    "loaded": "已加载 {count} 轮",
+    "cost": "花费",
+    "costPending": "价格计算中或未覆盖",
+    "costPriced": "按价格表逐轮计价",
+    "reconciledTurns": "{count} 轮按系数缩放过"
+  },
+  "detail": {
+    "composition": "上下文构成",
+    "userInput": "用户输入"
+  },
+  "turns": {
+    "noInput": "（本轮无用户输入）",
+    "title": "轮次上下文构成",
+    "hint": "每轮一行；点开可看分区数字与工具调用。",
+    "unknown": "未知",
+    "unknownNote": "无法归因的缺口，未摊入任何已知类别",
+    "overCounted": "估算合计超过精确总量 {tokens}",
+    "normalizedByParts": "该轮没有 usage：条形按分区估算归一",
+    "total": "总量",
+    "window": "窗口 {size}",
+    "reconciled": "已按系数 {factor} 缩放",
+    "notReconciled": "未缩放，缺口单列",
+    "compaction": "压缩点",
+    "compactionTransition": "{before} → {after}",
+    "compactionReplaced": "历史被替换",
+    "compactionContinued": "历史由摘要接续",
+    "tools": "工具调用",
+    "subagents": "子代理会话",
+    "noTools": "本轮没有工具调用。",
+    "noSubagents": "本轮没有记录到子代理会话。",
+    "selected": "第 {index} 轮"
+  },
+  "waterfall": {
+    "hint": "点任一点跳到该轮",
+    "title": "累计水位",
+    "caption": "每轮的总上下文；竖虚线是压缩点",
+    "peak": "峰值 {tokens}"
+  },
+  "list": {
+    "refreshing": "刷新中…"
+  },
+  "handoff": {
+    "waiting": "正在等待你的回答，请打开 DSH 会话继续",
+    "openExisting": "在 DSH 中打开",
+    "language": "zh",
+    "openSession": "打开 DSH 新会话",
+    "openFailed": "无法打开会话：{detail}",
+    "progress": "已运行 {seconds} 秒 · 已完成 {count} 次工具调用",
+    "tool": "正在执行工具：{tool}",
+    "thinking": "模型正在处理，等待下一条执行记录",
+    "updated": "最近活动：{time}",
+    "pollError": "进度读取失败，正在重试：{detail}",
+    "button": "交接给 DSH",
+    "title": "交接给 DSH",
+    "preparing": "正在生成简报…",
+    "cwd": "新会话的工作目录",
+    "cwdHint": "必须显式指定：省略会让 DSH 继承自己的启动目录，把会话建到错误的桶里。",
+    "brief": "简报（6 段，可在投递前编辑）",
+    "files": "{count} 个文件",
+    "decisions": "{count} 条决策",
+    "open": "{count} 条未决",
+    "commands": "{count} 条验证命令",
+    "chars": "{count} 字",
+    "apply": "投递到 DSH",
+    "applying": "正在投递…",
+    "polish": "用模型润色",
+    "polishUnavailable": "本次交接使用规则抽取；模型润色尚未接通",
+    "applyFailed": "投递失败：{detail}",
+    "state": {
+      "delivered": "已投递，等待模型响应",
+      "running": "模型正在运行",
+      "succeeded": "交接成功（已观察到 turn/end）",
+      "failed": "交接失败"
+    },
+    "polling": "每 600ms 轮询该会话日志，直到出现 turn/end 才判定结果",
+    "reason": "失败原因：{reason}",
+    "evidence": "证据：turn/end seq={seq}",
+    "close": "关闭"
+  },
+  "cost": {
+    "total": "合计 {usd}",
+    "unpriced": "{count} 轮未覆盖价格",
+    "null": "—",
+    "tip": "价格表 {version} · 数据截至 {asOf} · {currency}；未覆盖模型显示 —",
+    "turnTip": "第 {index} 轮 · {model} · cache 命中 {rate}",
+    "provisional": "预览价",
+    "reference": "参考 {amount}",
+    "partialPrefix": "≥",
+    "noConvert": "两张表不做汇率换算，也不相加",
+    "tableLine": "{id}：{source} · 数据截至 {asOf}",
+    "unlistedTip": "未列价通道：{channels}",
+    "provisionalTip": "该模型的部分费率是推导值（cached 输入价由折扣规则推算、cacheWrite 按 1.25×input），不是官方单列价格；来源为 GPT-5.6 预览价汇总。"
+  },
+  "session": {
+    "untitled": "未命名会话",
+    "firstInput": "首条输入",
+    "loading": "正在解析会话…",
+    "error": "读取失败：{detail}",
+    "paging": "第 {from}–{to} 轮，共 {total} 轮",
+    "loadMore": "加载更多轮次",
+    "loadingMore": "正在加载…",
+    "noTurns": "这个会话没有可解析的轮次。",
+    "noTurnsHint": "文件存在但没有任何用户输入与 usage 记录，因此无法画出上下文构成。",
+    "quality": "数据质量",
+    "turnCount": "{count} 轮"
+  },
+  "compactions": {
+    "count": "{count} 个压缩点",
+    "range": "{before} → {after}",
+    "list": "逐个展开前后对比"
+  },
+  "panel": {
+    "refresh": "刷新",
+    "loading": "正在读取宿主数据…",
+    "retry": "重试",
+    "updated": "更新于 {time}"
+  },
+  "sources": {
+    "title": "来源",
+    "available": "可读",
+    "unavailable": "不可用",
+    "unavailableSummary": "{count} 不可用",
+    "unavailableList": "不可用来源",
+    "sessions": "{count} 个会话",
+    "filterHint": "点击按该来源筛选（可多选）",
+    "filterActive": "已按该来源筛选，点击移除",
+    "reason": {
+      "adapter-pending": "适配器尚未就绪",
+      "root-missing": "根目录不存在",
+      "root-unreadable": "根目录不可读",
+      "adapter-error": "适配器异常"
+    }
+  },
+  "workdirs": {
+    "title": "工作目录",
+    "empty": "未发现任何 Claude 会话。",
+    "unknown": "（未知工作目录）",
+    "undecoded": "路径由目录名反解"
+  },
+  "precision": {
+    "exact": "精确",
+    "estimate": "估算"
+  },
+  "basis": {
+    "usage": "日志 usage",
+    "chars-per-token": "字符折算",
+    "harness-projection": "宿投影",
+    "byte-length": "字节长度",
+    "unattributed": "不可归因缺口",
+    "tip": {
+      "chars-per-token": "系数：文本 {text} 字/token，CJK {cjk}，schema {schema}",
+      "usage": "直接读自日志的 usage，不是估算",
+      "harness-projection": "图片按 {px} 像素/token 投影",
+      "byte-length": "按字节长度折算",
+      "unattributed": "总量减分区之和；不摊给任何类别"
+    }
+  },
+  "part": {
+    "system-prompt": "系统提示",
+    "tool-definitions": "工具定义",
+    "memory-instructions": "记忆与指令",
+    "referenced-files": "引用文件",
+    "history": "历史",
+    "tool-results": "工具结果",
+    "images": "图片",
+    "user-input": "用户输入",
+    "assistant-output": "助手输出",
+    "thinking": "思考"
+  },
+  "tools": {
+    "status": {
+      "ok": "成功",
+      "running": "进行中",
+      "error": "报错",
+      "unknown": "未回包"
+    },
+    "outcome": {
+      "recovery_outcome_unknown": "恢复·结果未知",
+      "recovery_not_started": "恢复·未启动",
+      "cancelled": "已取消",
+      "approval_cancelled": "审批取消",
+      "approval_unavailable": "审批不可用",
+      "permission_denied": "权限拒绝"
+    },
+    "innerBadge": "内嵌",
+    "showAll": "显示全部 {count} 个",
+    "showLess": "收起",
+    "path": "路径",
+    "command": "命令",
+    "diff": "改动",
+    "output": "输出",
+    "input": "输入",
+    "truncated": "内容过长，已折叠"
+  },
+  "subagents": {
+    "title": "子代理会话",
+    "files": "{count} 个附属文件",
+    "none": "该会话没有记录到子代理文件。",
+    "main": "主文件"
+  },
+  "empty": {
+    "noSources": "宿主没有可读的来源。",
+    "noData": "没有可解析的数据。"
+  },
+  "error": {
+    "network": "无法连接宿主路由"
+  },
+  "utility": {
+    "loading": "正在查询…",
+    "balance": {
+      "title": "DeepSeek 余额",
+      "unchecked": "尚未刷新",
+      "empty": "余额暂无",
+      "disabled": "余额显示已关闭",
+      "missing-credentials": "没有可用的 API Key 或已登录账号",
+      "failed": "余额查询失败，宿主未提供原因；请刷新，持续失败时检查宿主与插件版本。",
+      "source": {
+        "api-key": "来源：API Key",
+        "account": "来源：已登录账号"
+      },
+      "failure": {
+        "credential-error": "凭据读取失败；检查宿主的凭据设置后刷新。",
+        "unauthorized": "API 认证失败（401/403）；检查 API Key 是否有效及权限后刷新，不会自动改查其他账号。",
+        "account-unauthorized": "账号认证失败；重新登录 DeepSeek 账号后刷新。",
+        "rate-limited": "请求被限流（429）；稍后再刷新，避免连续查询。",
+        "timeout": "查询超时；检查网络后重试。",
+        "network": "无法连接余额服务；检查网络或代理设置后刷新。",
+        "http-error": "余额服务返回 HTTP 错误；稍后重试。",
+        "invalid-response": "余额响应格式不兼容；检查宿主与插件版本是否匹配后刷新。",
+        "account-error": "宿主账号服务查询失败；重新登录 DeepSeek 账号后刷新。",
+        "host-unavailable": "无法访问宿主余额接口；检查插件是否已加载、当前宿主版本是否支持余额功能以及宿主登录与连接状态。"
+      },
+      "unavailable": "API 余额当前不可用于调用",
+      "bonus": "奖励钱包",
+      "refresh": "刷新余额",
+      "recharge": "前往 DeepSeek 充值",
+      "hint": "开启后会访问 api.deepseek.com 查询余额：使用 DeepSeek 官方适配器配置的凭据引用（默认 DEEPSEEK_API_KEY），未配置时使用已登录账号。插件不保存密钥；各币种独立展示，不折算合计。"
+    },
+    "version": {
+      "title": "插件版本",
+      "unchecked": "尚未检查",
+      "disabled": "自动检查已关闭，仍可手动检查",
+      "failed": "版本检查失败，请重试",
+      "current": "已是最新版本 · {version}",
+      "update": "发现新版本 · {version}",
+      "check": "检查新版本",
+      "open": "前往 npm 查看更新",
+      "hint": "开启后会访问 registry.npmjs.org 检查已安装包的新版本；关闭后仍可手动检查。"
+    }
+  }
+}

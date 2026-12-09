@@ -91,7 +91,7 @@ export class VscodeChatCorpus implements HarnessCorpus {
     const scannedAt = Date.now()
     const rows: HarnessRow[] = []
     let sawAnyDir = false
-    let unreadable = 0
+    const unreadable = 0
     let workspaces: { dir: string; hash: string }[]
     try {
       const entries = await readdir(join(this.root, "workspaceStorage"), { withFileTypes: true })
@@ -165,7 +165,7 @@ export class VscodeChatCorpus implements HarnessCorpus {
     } catch {
       // An install that never opened a window without a folder simply has none.
     }
-    if (!sawAnyDir) return { state: "missing", rows: [], scannedAt: scannedAt }
+    if (!sawAnyDir) return { state: "missing", rows: [], scannedAt }
     if (unreadable > 0 && rows.length === 0) return { state: "unreadable", rows: [], scannedAt }
     rows.sort((a, b) => b.updatedAt - a.updatedAt)
     return { state: "ok", rows, scannedAt }
